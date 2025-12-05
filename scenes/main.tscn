@@ -1,0 +1,92 @@
+[gd_scene load_steps=3 format=3 uid="uid://dpw2h5xhqxm56"]
+
+[ext_resource type="PackedScene" uid="uid://c3v5qxg0n7wjl" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://bfqsjy1hk0fki" path="res://icon.svg" id="2_icon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(128, 128)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(960, 540)
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Wall1" type="StaticBody2D" parent="Environment"]
+position = Vector2(400, 300)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/Wall1"]
+modulate = Color(0.8, 0.3, 0.3, 1)
+texture = ExtResource("2_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Wall1"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Wall2" type="StaticBody2D" parent="Environment"]
+position = Vector2(800, 600)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/Wall2"]
+modulate = Color(0.3, 0.8, 0.3, 1)
+texture = ExtResource("2_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Wall2"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Wall3" type="StaticBody2D" parent="Environment"]
+position = Vector2(1400, 400)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/Wall3"]
+modulate = Color(0.8, 0.8, 0.3, 1)
+texture = ExtResource("2_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Wall3"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Wall4" type="StaticBody2D" parent="Environment"]
+position = Vector2(1200, 800)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/Wall4"]
+modulate = Color(0.5, 0.3, 0.8, 1)
+texture = ExtResource("2_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Wall4"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="BorderWalls" type="Node2D" parent="Environment"]
+
+[node name="TopWall" type="StaticBody2D" parent="Environment/BorderWalls"]
+position = Vector2(960, -64)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/BorderWalls/TopWall"]
+shape = SubResource("RectangleShape2D_wall")
+scale = Vector2(15, 1)
+
+[node name="BottomWall" type="StaticBody2D" parent="Environment/BorderWalls"]
+position = Vector2(960, 1144)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/BorderWalls/BottomWall"]
+shape = SubResource("RectangleShape2D_wall")
+scale = Vector2(15, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Environment/BorderWalls"]
+position = Vector2(-64, 540)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/BorderWalls/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+scale = Vector2(1, 9)
+
+[node name="RightWall" type="StaticBody2D" parent="Environment/BorderWalls"]
+position = Vector2(1984, 540)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/BorderWalls/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+scale = Vector2(1, 9)
